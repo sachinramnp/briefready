@@ -1,0 +1,45 @@
+:root { --bg:#f5f6f8; --card:#fff; --ink:#18212f; --quiet:#56617a; --line:#d8dde6; --accent:#2455d6; --on-accent:#fff;
+  --ok:#14653a; --ok-bg:#dcf3e5; --un:#7a4b00; --un-bg:#fdeec6; --no:#9b1c1c; --no-bg:#fde2e2; --mark:#ffe27a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#11151c; --card:#1a202b; --ink:#e8ecf3; --quiet:#a6b0c3; --line:#333c4c; --accent:#8fb0ff; --on-accent:#0c1220;
+  --ok:#9be3b8; --ok-bg:#143a26; --un:#ffd98a; --un-bg:#43320b; --no:#ffb4b4; --no-bg:#471c1c; --mark:#7a5d00; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main, footer { max-width:1100px; margin:0 auto; padding:0 16px; }
+header { padding-top:24px; } h1 { margin:0; } header p { margin:4px 0 16px; color:var(--quiet); }
+h2 { font-size:1.15rem; margin:0 0 8px; } h3 { font-size:.9rem; margin:12px 0 4px; color:var(--quiet); }
+footer, .hint, small { color:var(--quiet); font-size:.85rem; } footer { padding-bottom:32px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; min-width:0; }
+.columns { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:16px; align-items:start; }
+aside { position:sticky; z-index:1; top:8px; max-height:calc(100vh - 16px); overflow:auto; }
+@media (max-width:760px) { .columns { grid-template-columns:minmax(0,1fr); } aside { max-height:40vh; } }
+.original { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; }
+mark { background:var(--mark); color:inherit; border-radius:3px; }
+textarea, input[type=text], input:not([type]), select { width:100%; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px; }
+textarea { resize:vertical; margin:6px 0; }
+label { display:block; font-weight:600; font-size:.9rem; }
+button { font:inherit; font-size:.9rem; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; }
+button.primary, button[aria-pressed=true]:not(.trace) { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.row, .samples { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+ul.items, ul.proposals { list-style:none; padding:0; margin:0; }
+.item { border:1px solid var(--line); border-radius:8px; margin-bottom:8px; display:flex; gap:8px; align-items:flex-start; overflow-wrap:anywhere; }
+.item.selected { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+.item.gap { padding:8px 10px; flex-wrap:wrap; align-items:center; border-style:dashed; }
+.item.editing { display:block; padding:10px; }
+button.trace { flex:1; min-width:0; text-align:left; border:0; background:none; display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; padding:8px 10px; }
+.trace q, .trace small { flex-basis:100%; } q { color:var(--quiet); font-style:italic; }
+.actions { display:flex; gap:4px; padding:8px 8px 0 0; }
+.badge { font-size:.75rem; font-weight:700; border-radius:99px; padding:1px 8px; }
+.confirmed { background:var(--ok-bg); color:var(--ok); } .unclear { background:var(--un-bg); color:var(--un); } .missing { background:var(--no-bg); color:var(--no); }
+.topic { font-size:.8rem; color:var(--quiet); }
+.conflicts { border-color:var(--no); }
+.chip { display:inline-flex; gap:4px; flex-wrap:wrap; }
+.questions { padding-left:24px; } .questions li { margin-bottom:6px; } .questions li input[type=checkbox] { margin-right:8px; vertical-align:middle; }
+.questions input[type=text] { width:calc(100% - 30px); vertical-align:middle; }
+.proposals label { display:flex; gap:10px; font-weight:400; margin-bottom:10px; align-items:flex-start; }
+.proposals small, .proposals q { display:block; } .removes { text-decoration:line-through; }
+.warn { background:var(--un-bg); color:var(--un); padding:8px; border-radius:6px; }
+.draft-note { display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.status { position:sticky; bottom:8px; text-align:center; } .status:not(:empty) { background:var(--card); border:1px solid var(--accent); border-radius:8px; padding:8px; }
+pre { white-space:pre-wrap; }
