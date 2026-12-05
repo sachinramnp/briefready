@@ -74,13 +74,6 @@ _Describe truthfully what you did yourself: decisions, review, testing, changes,
 - End-to-end browser test: `tests/e2e.cjs` (paste, trace, edit, copy, reply approval, conflicts, HTML input, phone width).
 - Problems found and fixed during development: "no need for a blog" was read as a request; "we have no website yet" was marked out of scope; capabilities outside the word lists were dropped; answering a conflict question did not replace the disputed values.
 
-### User testing
-
-Not done yet.
-
-| Tester | Task | What happened | Change made |
-| --- | --- | --- | --- |
-| | | | |
 
 ## Responsible design and accessibility
 
