@@ -66,7 +66,7 @@ The code, tests and this README were generated with an AI assistant (Claude) dur
 
 ## My contribution
 
-_Describe truthfully what you did yourself: decisions, review, testing, changes, deployment._
+I entered as a solo participant, directed the AI assistant through the plan and build, and set up the GitHub repository.
 
 ## Testing
 
